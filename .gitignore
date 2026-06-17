@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data — never commit raw data to GitHub
+data/raw/
+data/processed/
+
+# Models (can be large)
+models/
+*.pkl
+*.joblib
+
+# Reports & figures (optional — uncomment to track them)
+# reports/figures/
+
+# Environment & secrets
+.env
+.env.*
+kaggle.json
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/

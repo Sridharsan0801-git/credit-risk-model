@@ -1,0 +1,74 @@
+paths:
+  raw_data: "data/raw/accepted_2007_to_2018Q4.csv"
+  processed_data: "data/processed/"
+  models: "models/"
+  reports: "reports/figures/"
+
+data:
+  target_column: "loan_status"
+  positive_labels: ["Charged Off", "Default", "Late (31-120 days)"]  # = bad loan
+  test_size: 0.2
+  random_state: 42
+  sample_size: 100000  # Use a subset for faster iteration (set to null for full data)
+
+features:
+  drop_columns:
+    - "id"
+    - "member_id"
+    - "url"
+    - "desc"
+    - "title"
+    - "zip_code"
+    - "next_pymnt_d"    # Future leakage
+    - "last_pymnt_d"    # Future leakage
+    - "last_credit_pull_d"
+  numeric_impute_strategy: "median"
+  categorical_impute_strategy: "most_frequent"
+  max_cardinality: 20  # Drop categoricals with more unique values than this
+
+smote:
+  sampling_strategy: "auto"
+  k_neighbors: 5
+  random_state: 42
+
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    class_weight: "balanced"
+    random_state: 42
+
+  decision_tree:
+    max_depth: 8
+    min_samples_split: 50
+    class_weight: "balanced"
+    random_state: 42
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    min_samples_split: 50
+    n_jobs: -1
+    class_weight: "balanced"
+    random_state: 42
+
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    eval_metric: "aucpr"
+    random_state: 42
+
+  lightgbm:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.05
+    num_leaves: 63
+    class_weight: "balanced"
+    random_state: 42
+
+shap:
+  max_display: 20
+  background_samples: 100
